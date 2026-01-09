@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0b10" />
+  <title>Hingga Tua Bersama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background effects -->
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Audio -->
+  <audio id="bgm" preload="auto" loop playsinline>
+    <source src="Rizky_Febian_-_Hingga_Tua_Bersama_Official_Music_Video_128kbps.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Autoplay fallback overlay (jika browser blokir) -->
+  <div id="tapToStart" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Mulai">
+    <div class="overlay-card">
+      <div class="badge">Untuk kamu</div>
+      <h2>Hingga Tua Bersama</h2>
+      <p>Sentuh tombol di bawah biar lagu langsung menyala.</p>
+      <button id="startBtn" class="btn primary">Mulai</button>
+      <button id="muteBtn" class="btn ghost" type="button">Mode tanpa suara</button>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Hingga Tua Bersama</span>
+    </div>
+    <div class="actions">
+      <button id="audioToggle" class="iconbtn" type="button" aria-label="Toggle audio">
+        <span class="icon" aria-hidden="true">♪</span>
+        <span class="icontext" id="audioText">On</span>
+      </button>
+      <a class="iconbtn" href="#galeri" aria-label="Ke galeri">
+        <span class="icon" aria-hidden="true">⌁</span>
+        <span class="icontext">Galeri</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-inner">
+        <div class="kicker">satu halaman kecil, untuk satu orang besar di hidupku</div>
+
+        <h1 class="title">
+          Hingga Tua <span class="accent">Bersama</span>
+        </h1>
+
+        <p class="subtitle">
+          Kalau suatu hari nanti rambut kita mulai memutih, aku tetap pengin jadi rumah yang kamu pulangin.
+          Bukan karena semuanya selalu mudah, tapi karena kamu selalu layak diperjuangin.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn primary" href="#surat">Buka Surat</a>
+          <a class="btn ghost" href="#galeri">Lihat Foto</a>
+        </div>
+
+        <div class="mini">
+          <div class="mini-card">
+            <div class="mini-title">Janji sederhana</div>
+            <div class="mini-text">aku tetap milih kamu, lagi dan lagi.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">Tempat aman</div>
+            <div class="mini-text">di hari baik, dan di hari yang berat.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">Langkah pelan</div>
+            <div class="mini-text">tapi satu arah: kita.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- Letter / Book -->
+    <section class="section" id="surat">
+      <div class="section-head">
+        <h2>Surat kecil</h2>
+        <p>Kalimat yang mungkin nggak selalu aku ucapin, tapi selalu aku simpan.</p>
+      </div>
+
+      <div class="book-wrap">
+        <div class="book" id="book">
+          <div class="book-cover">
+            <div class="cover-top">
+              <div class="seal" aria-hidden="true"></div>
+              <div class="cover-title">Untuk Kamu</div>
+              <div class="cover-sub">Hingga Tua Bersama</div>
+            </div>
+            <button class="btn primary" id="openBook">Buka buku</button>
+          </div>
+
+          <div class="book-pages" aria-label="Isi surat">
+            <div class="page">
+              <h3>Hari ini</h3>
+              <p>
+                Aku nggak butuh cerita yang sempurna. Aku cuma butuh kamu, yang nyata.
+                Yang bisa ketawa bareng, diam bareng, dan tetap pulang bareng.
+              </p>
+              <p>
+                Kalau kamu capek, aku jadi tempat istirahat.
+                Kalau kamu bingung, aku jadi orang yang tetap ada.
+              </p>
+            </div>
+
+            <div class="page">
+              <h3>Besok</h3>
+              <p>
+                Kita bakal punya hari-hari yang nggak selalu rapi.
+                Tapi aku janji: aku nggak pergi cuma karena suasana berubah.
+              </p>
+              <ul class="promise">
+                <li>aku dengar kamu, bukan cuma jawab kamu</li>
+                <li>aku jaga kamu, tanpa ngerasa paling benar</li>
+                <li>aku tumbuh bareng kamu, bukan ninggalin kamu</li>
+              </ul>
+            </div>
+
+            <div class="page">
+              <h3>Nanti</h3>
+              <p>
+                Hingga tua bersama itu bukan soal waktu yang panjang.
+                Tapi soal pilihan yang diulang, setiap hari, dengan sadar.
+              </p>
+              <p class="signature">
+                — dari aku, yang sayang kamu dengan cara yang tenang tapi serius.
+              </p>
+
+              <div class="page-actions">
+                <button class="btn ghost" id="closeBook">Tutup buku</button>
+                <a class="btn primary" href="#galeri">Lanjut ke Galeri</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-note">
+          <div class="note-card">
+            <h4>Tips kecil</h4>
+            <p>
+              Kalau lagu belum bunyi, biasanya browser minta “tap/click” dulu.
+              Tombol “♪” di kanan atas bisa kamu matiin/nyalain kapan aja.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="galeri">
+      <div class="section-head">
+        <h2>Foto yang aku selalu simpan adalah foto kamu</h2>
+        <p>Yang aku simpan bukan cuma gambarnya, tapi rasa di baliknya.</p>
+      </div>
+
+      <div class="gallery">
+        <button class="polaroid" data-img="1767431101056.jpg" aria-label="Buka foto 1">
+          <img src="1767431101056.jpg" alt="Foto 1" loading="lazy">
+          <span>kamu.</span>
+        </button>
+
+        <button class="polaroid" data-img="1767431101071.jpg" aria-label="Buka foto 2">
+          <img src="1767431101071.jpg" alt="Foto 2" loading="lazy">
+          <span>kamu, lagi.</span>
+        </button>
+
+        <button class="polaroid" data-img="1767431101126.jpg" aria-label="Buka foto 3">
+          <img src="1767431101126.jpg" alt="Foto 3" loading="lazy">
+          <span>dan aku senang.</span>
+        </button>
+
+        <button class="polaroid" data-img="1767431101139.jpg" aria-label="Buka foto 4">
+          <img src="1767431101139.jpg" alt="Foto 4" loading="lazy">
+          <span>karena ada kamu.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing">
+      <div class="closing-inner">
+        <h2>Sampai kita tua nanti</h2>
+        <p>
+          Kalau dunia lagi ribut, kita pulang ke versi paling sederhana:
+          saling pegang, saling pilih, saling jaga.
+        </p>
+        <div class="closing-cta">
+          <a class="btn ghost" href="#beranda">Balik ke atas</a>
+          <button class="btn primary" id="burst">Tabur bunga</button>
+        </div>
+        <div class="footer">
+          <span>dibuat khusus untuk kamu</span>
+          <span class="sep">•</span>
+          <span id="year"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto">
+    <button class="lb-close" id="lbClose" aria-label="Tutup">×</button>
+    <img id="lbImg" alt="Foto diperbesar" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
